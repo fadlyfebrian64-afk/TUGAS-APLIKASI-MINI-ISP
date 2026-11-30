@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Aplikasi Mini ISP</title>
+<style>
+  :root {
+    --bg: #eef3f6;
+    --ink: #10252f;
+    --muted: #5a707b;
+    --card: #ffffff;
+    --line: #cfdbe2;
+    --accent: #0b7a75;
+    --accent-dark: #075753;
+    --signal: #f2a33a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 22px 22px,
+      var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  main {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  header { margin-bottom: 28px; }
+
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+
+  header p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 52ch;
+    line-height: 1.6;
+  }
+
+  .links {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--accent);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+
+  .link-card:nth-child(2) { border-left-color: var(--signal); }
+
+  .link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(16, 37, 47, .12);
+    border-color: var(--accent);
+  }
+
+  .link-card:nth-child(2):hover { border-color: var(--signal); }
+
+  .link-card:focus-visible {
+    outline: 3px solid var(--accent-dark);
+    outline-offset: 3px;
+  }
+
+  .link-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .link-card:nth-child(2) .link-title { color: #9a5d08; }
+
+  .link-desc {
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: .97rem;
+  }
+
+  footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-card { transition: none; }
+    .link-card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <h1>Tugas Aplikasi Mini ISP</h1>
+    <p>Buka lembar kerja untuk mengerjakan tugas, lalu coba aplikasi smart voucher yang sudah dibuat.</p>
+  </header>
+
+  <div class="links">
+    <a class="link-card" href="https://fadlyfebrian64-afk.github.io/TUGAS-APLIKASI-MINI-ISP/LKPD/index.html">
+      <span class="link-title">Link Menuju LKPD</span>
+      <span class="link-desc">Lembar kerja peserta didik untuk tugas Mini ISP.</span>
+    </a>
+
+    <a class="link-card" href="https://fadlyfebrian64-afk.github.io/TUGAS-APLIKASI-MINI-ISP/smart=voucher/smart.html">
+      <span class="link-title">Link Menuju Aplikasi</span>
+      <span class="link-desc">Aplikasi smart voucher untuk Mini ISP.</span>
+    </a>
+  </div>
+</main>
+
+</body>
+</html>
