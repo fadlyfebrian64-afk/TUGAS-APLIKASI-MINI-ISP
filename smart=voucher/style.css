@@ -1,0 +1,176 @@
+/* Reset & Font Dasar ala Struk Kasir */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: #e5e5e5;
+    color: #171717;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 35px 15px;
+}
+
+/* Container Utama (Lebar khas kertas thermal 80mm) */
+.container {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Header Struk (Menyatu dengan konsep kertas struk) */
+.header {
+    background-color: #ffffff;
+    color: #171717;
+    text-align: center;
+    padding: 24px 20px 16px;
+    border-top: 6px solid #171717;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+.header h1 {
+    font-size: 1.45rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+.header p {
+    font-size: 0.85rem;
+    color: #525252;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #a3a3a3;
+}
+
+/* Card Struk dengan Efek Kertas Sobek di Bagian Bawah */
+.card.struk {
+    background-color: #ffffff;
+    padding: 20px 22px 32px;
+    margin-top: -24px; /* Menyambung langsung dengan header */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+/* Efek Gerigi / Sobekan Kertas Struk di Bawah */
+.card.struk::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(-45deg, transparent 8px, #ffffff 8px),
+                linear-gradient(45deg, transparent 8px, #ffffff 8px);
+    background-size: 16px 16px;
+    background-repeat: repeat-x;
+}
+
+/* Judul Struk Pembayaran */
+.struk h2 {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #171717;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed #737373;
+}
+
+/* Baris Item Struk */
+.baris {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 5px 0;
+    font-size: 0.88rem;
+    color: #262626;
+    gap: 10px;
+}
+
+.baris span:last-child,
+.baris strong:last-child {
+    text-align: right;
+}
+
+/* Garis Pemisah Subtotal */
+.baris.pemisah {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed #737373;
+}
+
+/* Total Pembayaran */
+.baris.total {
+    margin-top: 8px;
+    padding: 10px 0;
+    border-top: 2px dashed #171717;
+    border-bottom: 2px dashed #171717;
+    font-weight: 900;
+    font-size: 1rem;
+    color: #000000;
+}
+
+/* Uang Kembalian */
+.baris.kembalian {
+    margin-top: 8px;
+    padding-top: 6px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #000000;
+}
+
+/* Pesan Terima Kasih Otomatis di Bawah Struk */
+.card.struk::before {
+    content: "*** TERIMA KASIH ***";
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #525252;
+    letter-spacing: 1.5px;
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+}
+
+/* Bagian Informasi Debugging (Gaya Catatan Arsip / Terminal Gelap) */
+.card.debug {
+    background-color: #262626;
+    color: #e5e5e5;
+    padding: 18px 20px;
+    border-radius: 4px;
+    border-left: 4px solid #737373;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.debug h3 {
+    font-size: 0.88rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #525252;
+}
+
+#output-debug p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    margin-bottom: 5px;
+    color: #d4d4d4;
+}
+
+#output-debug code {
+    background-color: #171717;
+    color: #ffffff;
+    padding: 2px 5px;
+    border: 1px solid #404040;
+}

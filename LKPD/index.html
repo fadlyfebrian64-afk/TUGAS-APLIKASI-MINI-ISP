@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembar Jawaban - Smart Voucher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Lembar Jawaban Proyek Smart Voucher</h1>
+    <p>Nama: <strong id="outNama"></strong> &nbsp;|&nbsp; Kelas: <strong id="outKelas"></strong> &nbsp;|&nbsp; Tanggal: <strong id="outTanggal"></strong></p>
+  </header>
+
+  <section>
+    <h2>8. Hasil Pengujian</h2>
+    <p class="sub">Setiap kasus memakai diskon 5% dan biaya administrasi Rp1.000.</p>
+    <div class="formula">
+      subtotal = harga &times; jumlah<br>
+      diskon = subtotal &times; 5 / 100<br>
+      total = subtotal &minus; diskon + 1000<br>
+      kembalian = pembayaran &minus; total
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Kasus</th><th>Harga</th><th>Jumlah</th><th>Pembayaran</th><th>Subtotal</th><th>Diskon</th><th>Total</th><th>Kembalian</th><th>Lulus?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>Rp2.000</td><td>5</td><td>Rp20.000</td><td>Rp10.000</td><td>Rp500</td><td>Rp10.500</td><td>Rp9.500</td><td class="pass">Lulus</td></tr>
+          <tr><td>B</td><td>Rp10.000</td><td>3</td><td>Rp50.000</td><td>Rp30.000</td><td>Rp1.500</td><td>Rp29.500</td><td>Rp20.500</td><td class="pass">Lulus</td></tr>
+          <tr><td>C</td><td>Rp25.000</td><td>2</td><td>Rp60.000</td><td>Rp50.000</td><td>Rp2.500</td><td>Rp48.500</td><td>Rp11.500</td><td class="pass">Lulus</td></tr>
+          <tr><td>D</td><td>Rp75.000</td><td>1</td><td>Rp100.000</td><td>Rp75.000</td><td>Rp3.750</td><td>Rp72.250</td><td>Rp27.750</td><td class="pass">Lulus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>10. Pertanyaan Refleksi dan Wawancara</h2>
+
+    <div class="qa">
+      <p class="q">1. Mengapa harga voucher sebaiknya menggunakan tipe data number, bukan string?</p>
+      <p class="a">Karena harga harus dihitung (dikali jumlah, dikurangi diskon, dijumlah dengan biaya admin). Pada number, operator <code>+</code> menjumlahkan angka, sedangkan pada string <code>+</code> hanya menyambung teks, misalnya <code>"10000" + "1000"</code> menjadi <code>"100001000"</code>. Dengan number, hasil perhitungan selalu benar dan konsisten.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">2. Apa perbedaan let, const, dan var?</p>
+      <p class="a"><code>let</code>: ruang lingkupnya blok, nilainya boleh diubah, tidak boleh dideklarasikan ulang di blok yang sama. <code>const</code>: ruang lingkupnya blok, nilainya tidak boleh diganti setelah diberi nilai awal, cocok untuk data tetap seperti biaya administrasi. <code>var</code>: cara lama, ruang lingkupnya fungsi, boleh dideklarasikan ulang dan nilainya bisa diubah, sehingga mudah menimbulkan kesalahan. Sekarang lebih dianjurkan memakai <code>const</code> dan <code>let</code>.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">3. Apa yang terjadi jika hasil prompt() langsung dikalikan tanpa konversi tipe data?</p>
+      <p class="a"><code>prompt()</code> selalu mengembalikan string. Pada perkalian, JavaScript biasanya mengubahnya otomatis menjadi angka, jadi <code>"3" * 10000</code> menghasilkan <code>30000</code>. Namun pada penjumlahan hasilnya salah karena menjadi penggabungan string, dan jika isinya bukan angka hasilnya <code>NaN</code>. Karena itu input sebaiknya dikonversi dulu dengan <code>Number()</code> atau <code>parseInt()</code>.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">4. Mengapa trim() berguna untuk mengolah nama pelanggan?</p>
+      <p class="a"><code>trim()</code> menghapus spasi di awal dan akhir teks. Pengguna sering tidak sengaja mengetik spasi tambahan, sehingga nama tampil tidak rapi, jumlah karakter (<code>length</code>) menjadi salah, dan kode transaksi bisa berisi spasi yang tidak diinginkan. Contoh: <code>"  budi  ".trim()</code> menjadi <code>"budi"</code>.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">5. Apa perbedaan toUpperCase() dan toLowerCase()?</p>
+      <p class="a"><code>toUpperCase()</code> mengubah semua huruf menjadi huruf kapital, misalnya <code>"budi"</code> menjadi <code>"BUDI"</code>. <code>toLowerCase()</code> mengubah semua huruf menjadi huruf kecil, misalnya <code>"Voucher 1 Hari"</code> menjadi <code>"voucher 1 hari"</code>. Keduanya tidak mengubah string asli, tetapi mengembalikan string baru.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">6. Bagaimana menghitung diskon 5% menggunakan JavaScript?</p>
+      <p class="a">Kalikan subtotal dengan 5 lalu bagi 100, atau kalikan dengan 0,05. Contoh: <code>const diskon = subtotal * 5 / 100;</code> atau <code>const diskon = subtotal * 0.05;</code>. Untuk subtotal Rp30.000, diskonnya Rp1.500.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">7. Apa perbedaan operator + untuk string dan number?</p>
+      <p class="a">Pada number, <code>+</code> menjumlahkan: <code>10 + 5</code> hasilnya <code>15</code>. Pada string, <code>+</code> menggabungkan (concatenation): <code>"10" + "5"</code> hasilnya <code>"105"</code>. Jika string dan number dijumlahkan, number diubah menjadi string sehingga hasilnya tetap string, misalnya <code>"Jumlah: " + 3</code> menjadi <code>"Jumlah: 3"</code>.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">8. Mengapa kode JavaScript sebaiknya dipisahkan ke file eksternal?</p>
+      <p class="a">Supaya kode lebih rapi dan mudah dibaca, karena HTML mengatur struktur, CSS mengatur tampilan, dan JavaScript mengatur logika. Kode juga lebih mudah dicari, diperbaiki, dan dipakai ulang di beberapa halaman. File eksternal juga bisa disimpan di cache browser sehingga halaman lebih cepat dimuat, dan memudahkan kerja kelompok.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">9. Apa fungsi console.log() dalam proses debugging?</p>
+      <p class="a"><code>console.log()</code> menampilkan nilai variabel dan hasil perhitungan di console browser tanpa mengubah tampilan halaman. Dengan itu kita bisa memeriksa apakah nilai sudah sesuai, melihat tipe data (bersama <code>typeof</code>), dan menemukan di langkah mana terjadi kesalahan, misalnya hasil <code>NaN</code> atau string yang tidak terkonversi.</p>
+    </div>
+
+    <div class="qa">
+      <p class="q">10. Jika jumlah voucher berubah dari 3 menjadi 10, bagian mana dari program yang harus berubah?</p>
+      <p class="a">Hanya nilai variabel jumlah voucher (misalnya <code>jumlahVoucher = 10</code>, atau angka yang dimasukkan lewat <code>prompt()</code> atau form). Rumus tidak perlu diubah karena sudah memakai variabel, sehingga subtotal, diskon, total pembayaran, dan kembalian otomatis dihitung ulang.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bukti Screenshot</h2>
+    <div class="shots">
+      <div class="shot"><h3>Tampilan aplikasi</h3><img id="fotoApp" alt="Screenshot tampilan aplikasi"></div>
+      <div class="shot"><h3>Hasil perhitungan di console</h3><img id="fotoConsole" alt="Screenshot hasil perhitungan di console"></div>
+      <div class="shot"><h3>Pengujian kasus A</h3><img id="fotoKasusA" alt="Screenshot pengujian kasus A"></div>
+      <div class="shot"><h3>Pengujian kasus B</h3><img id="fotoKasusB" alt="Screenshot pengujian kasus B"></div>
+      <div class="shot"><h3>Pengujian kasus C</h3><img id="fotoKasusC" alt="Screenshot pengujian kasus C"></div>
+      <div class="shot"><h3>Pengujian kasus D</h3><img id="fotoKasusD" alt="Screenshot pengujian kasus D"></div>
+    </div>
+  </section>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

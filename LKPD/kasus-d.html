@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASUS D</title>
+</head>
+<body>
+    <script>
+// ----- DATA TRANSAKSI -----
+const namaInput = "  ciro alves  ";
+const kelas = "XI MPLB 1";
+const kodeTransaksi = "SV-D";
+const jenisVoucher = "Voucher 30 Hari";
+const hargaVoucher = 75000;
+const jumlahVoucher = 1;
+const uangPembayaran = 100000;
+const biayaAdmin = 1000;
+
+// ----- MANIPULASI STRING -----
+const namaBersih = namaInput.trim();
+const namaKapital = namaBersih.toUpperCase();
+const jumlahKarakterNama = namaBersih.length;
+const jenisVoucherKecil = jenisVoucher.toLowerCase();
+const kodeLengkap = kodeTransaksi + "-" + kelas + "-" + jumlahKarakterNama;
+
+// ----- PERHITUNGAN -----
+const subtotal = hargaVoucher * jumlahVoucher;
+const diskon = subtotal * 5 / 100;
+const totalPembayaran = subtotal - diskon + biayaAdmin;
+const uangKembalian = uangPembayaran - totalPembayaran;
+
+// ----- OUTPUT -----
+console.log("===== STRUK SMART VOUCHER =====");
+console.log("Nama pelanggan  : " + namaKapital);
+console.log("Jumlah karakter : " + jumlahKarakterNama);
+console.log("Kelas           : " + kelas);
+console.log("Kode transaksi  : " + kodeLengkap);
+console.log("Voucher         : " + jenisVoucherKecil);
+console.log(`Harga voucher   : Rp${hargaVoucher}`);
+console.log(`Jumlah          : ${jumlahVoucher}`);
+console.log(`Subtotal        : Rp${subtotal}`);
+console.log(`Diskon 5%        : Rp${diskon}`);
+console.log(`Biaya admin     : Rp${biayaAdmin}`);
+console.log(`Total pembayaran: Rp${totalPembayaran}`);
+console.log(`Uang pembayaran : Rp${uangPembayaran}`);
+console.log(`Uang kembalian  : Rp${uangKembalian}`);
+
+console.log("----- TIPE DATA -----");
+console.log("Harga  : " + typeof hargaVoucher);
+console.log("Jumlah : " + typeof jumlahVoucher);
+console.log("Nama   : " + typeof namaBersih);
+
+// ----- PENGECEKAN HASIL -----
+console.log("----- PENGECEKAN KASUS D -----");
+console.log("Subtotal   = 75000 ? ", subtotal === 75000);
+console.log("Diskon     = 3750 ? ", diskon === 3750);
+console.log("Total      = 72250 ? ", totalPembayaran === 72250);
+console.log("Kembalian  = 27750 ? ", uangKembalian === 27750);
+    </script>
+</body>
+</html>

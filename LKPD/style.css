@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6f4; color: #17231f; font: 16px/1.6 Georgia, "Times New Roman", serif; }
+h1, h2, h3, th { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+
+.top { background: #0f6b5a; color: #fff; border-radius: 10px; padding: 24px; }
+.top h1 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.2; }
+.top p { margin: 0; }
+
+section { background: #fff; border: 1px solid #cfdad5; border-radius: 10px; padding: 20px; margin-top: 20px; }
+h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.sub { color: #5a6b65; margin: 0 0 14px; }
+
+.formula { background: #e3f0ec; border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-family: Consolas, monospace; font-size: .92rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; }
+th, td { border: 1px solid #cfdad5; padding: 8px 10px; text-align: right; }
+th { background: #e3f0ec; text-align: center; font-size: .85rem; }
+td:first-child { text-align: center; }
+.pass { color: #16794a; background: #dff3e8; font-weight: 600; text-align: center; }
+
+.qa { border-top: 1px solid #cfdad5; padding: 14px 0; }
+.qa:first-of-type { border-top: 0; }
+.q { font-weight: 600; font-family: system-ui, sans-serif; margin: 0 0 6px; }
+.a { margin: 0; padding: 8px 10px; border-left: 3px solid #0f6b5a; background: #e3f0ec; border-radius: 0 6px 6px 0; }
+code { font-family: Consolas, monospace; font-size: .88em; background: #fff; padding: 1px 5px; border-radius: 4px; }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.shot { border: 1px solid #cfdad5; border-radius: 8px; padding: 12px; }
+.shot h3 { margin: 0 0 8px; font-size: .95rem; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid #cfdad5; border-radius: 6px; }
+.kosong { display: flex; align-items: center; justify-content: center; min-height: 150px; border: 2px dashed #cfdad5; border-radius: 6px; color: #5a6b65; font-family: system-ui, sans-serif; font-size: .9rem; text-align: center; padding: 10px; }
+
+@media print {
+  body { background: #fff; }
+  section { break-inside: avoid-page; }
+  .top { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
